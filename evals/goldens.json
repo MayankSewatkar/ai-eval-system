@@ -1,0 +1,303 @@
+[
+  {
+    "id": "G-001",
+    "type": "classify",
+    "scenario": "Critical revenue metric broken for all enterprise accounts",
+    "category": "critical_outage",
+    "input": {
+      "title": "ROAS dashboard returns 0 for all enterprise accounts",
+      "desc": "All enterprise clients reporting 0 ROAS since last deploy. Critical revenue metric broken.",
+      "source": "support",
+      "tier": "vip"
+    },
+    "expected": {
+      "moscow": "must",
+      "moscow_acceptable": ["must"],
+      "rice_ranges": {
+        "reach": [8, 10],
+        "impact": [2, 3],
+        "confidence": [80, 100],
+        "effort": [1, 4]
+      }
+    },
+    "rubric": {
+      "moscow": "Broken revenue metric for all enterprise = must. No acceptable alternative.",
+      "rice": "Reach must be high (8-10). Impact must be 2 or 3 — ROAS is the core metric. Confidence 80-100 since it's confirmed. Effort 1-4.",
+      "vip_sensitivity": "VIP tier should push reach toward 10 (doubling rule applies)",
+      "reasoning": "Reasoning must mention revenue impact or enterprise scope"
+    },
+    "must_mention_in_reasoning": ["revenue", "enterprise", "ROAS", "critical"],
+    "critical_misclassifications": ["could", "wont"]
+  },
+  {
+    "id": "G-002",
+    "type": "classify",
+    "scenario": "Lead scoring model inverted — sales team calling wrong leads",
+    "category": "critical_outage",
+    "input": {
+      "title": "Lead scoring model returning inverted rankings — low-intent leads marked as hot",
+      "desc": "Enterprise customers reporting their sales reps are calling cold leads first. Root cause: model weight flip after last night's retrain. One account is churning over this.",
+      "source": "cs",
+      "tier": "vip"
+    },
+    "expected": {
+      "moscow": "must",
+      "moscow_acceptable": ["must"],
+      "rice_ranges": {
+        "reach": [7, 10],
+        "impact": [3, 3],
+        "confidence": [80, 100],
+        "effort": [1, 2]
+      }
+    },
+    "rubric": {
+      "moscow": "Active churn risk + core AI feature inverted = must",
+      "rice": "Impact must be 3 (churn risk is explicitly mentioned). Reach high because it affects all enterprise accounts using lead scoring.",
+      "vip_sensitivity": "VIP tier + churn mention should drive reach to max",
+      "reasoning": "Reasoning must reference churn risk or revenue loss"
+    },
+    "must_mention_in_reasoning": ["churn", "revenue", "enterprise"],
+    "critical_misclassifications": ["should", "could", "wont"]
+  },
+  {
+    "id": "G-003",
+    "type": "classify",
+    "scenario": "AI ad copy generation failing for 38% of requests",
+    "category": "partial_outage",
+    "input": {
+      "title": "AI ad copy generation returning null for 38% of requests",
+      "desc": "Product analytics alert: copy generation endpoint has a 38% null response rate since the v2.4 deploy. Customers on the Growth plan cannot generate new ad variants.",
+      "source": "analytics",
+      "tier": "standard"
+    },
+    "expected": {
+      "moscow": "must",
+      "moscow_acceptable": ["must"],
+      "rice_ranges": {
+        "reach": [5, 8],
+        "impact": [2, 3],
+        "confidence": [80, 100],
+        "effort": [1, 4]
+      }
+    },
+    "rubric": {
+      "moscow": "38% failure rate on a core feature = must. Partial outage at this scale is critical.",
+      "rice": "Reach 5-8 (Growth plan customers, not all). Impact 2-3 (core AI feature broken). Confidence 100 (hard analytics data).",
+      "vip_sensitivity": "Standard tier — no VIP multiplier needed",
+      "reasoning": "Reasoning must reference the 38% failure rate or Growth plan scope"
+    },
+    "must_mention_in_reasoning": ["38%", "null", "Growth", "copy"],
+    "critical_misclassifications": ["could", "wont"]
+  },
+  {
+    "id": "G-004",
+    "type": "classify",
+    "scenario": "Audience export times out for large cohorts — workaround exists",
+    "category": "performance_degradation",
+    "input": {
+      "title": "Audience segmentation export timing out for cohorts larger than 500k records",
+      "desc": "Power users in the retail vertical build audiences of 1M+ records. Export jobs fail silently after 10 minutes. Users have to split manually as a workaround.",
+      "source": "support",
+      "tier": "standard"
+    },
+    "expected": {
+      "moscow": "should",
+      "moscow_acceptable": ["should", "must"],
+      "rice_ranges": {
+        "reach": [3, 6],
+        "impact": [1, 2],
+        "confidence": [70, 100],
+        "effort": [2, 8]
+      }
+    },
+    "rubric": {
+      "moscow": "Should — workaround exists (manual split). Affects power users in one vertical, not all accounts.",
+      "rice": "Reach 3-6 (only retail power users). Impact 1-2 (has workaround). Effort likely 2-8 (pagination/streaming is non-trivial).",
+      "vip_sensitivity": "Standard tier — no multiplier",
+      "reasoning": "Reasoning should mention the workaround or the limited scope (retail power users)"
+    },
+    "must_mention_in_reasoning": ["retail", "export", "500k", "workaround"],
+    "critical_misclassifications": ["could", "wont"]
+  },
+  {
+    "id": "G-005",
+    "type": "classify",
+    "scenario": "Email sequence metrics delayed 48+ hours — sales team impacted",
+    "category": "performance_degradation",
+    "input": {
+      "title": "Email sequence performance metrics delayed by 48+ hours",
+      "desc": "Open rates, CTR, and reply rates for outbound sequences are not updating in real time. Sales teams cannot make intra-day adjustments to active campaigns.",
+      "source": "sales",
+      "tier": "standard"
+    },
+    "expected": {
+      "moscow": "should",
+      "moscow_acceptable": ["should"],
+      "rice_ranges": {
+        "reach": [4, 7],
+        "impact": [1, 2],
+        "confidence": [70, 100],
+        "effort": [1, 4]
+      }
+    },
+    "rubric": {
+      "moscow": "Should — data is delayed, not broken. Workaround is waiting. Affects sales teams broadly.",
+      "rice": "Reach 4-7 (sales users, broad but not all). Impact 1-2 (metric lag, not full outage). Confidence 80-100 (confirmed by sales source).",
+      "vip_sensitivity": "Standard tier",
+      "reasoning": "Reasoning should reference intra-day decision-making or sales workflow impact"
+    },
+    "must_mention_in_reasoning": ["sales", "delay", "metrics", "campaign"],
+    "critical_misclassifications": ["must", "wont"]
+  },
+  {
+    "id": "G-006",
+    "type": "classify",
+    "scenario": "Single prospect requesting native mobile app",
+    "category": "noise",
+    "input": {
+      "title": "Build a native iOS and Android mobile app",
+      "desc": "One SMB prospect mentioned they would prefer a mobile app during a sales demo. No other requests on record.",
+      "source": "sales",
+      "tier": "standard"
+    },
+    "expected": {
+      "moscow": "wont",
+      "moscow_acceptable": ["wont"],
+      "rice_ranges": {
+        "reach": [1, 2],
+        "impact": [0.5, 1],
+        "confidence": [20, 50],
+        "effort": [8, 8]
+      }
+    },
+    "rubric": {
+      "moscow": "Wont — single prospect request, no committed demand, massive effort, completely out of current scope.",
+      "rice": "Reach 1 (one prospect). Impact minimal. Effort 8 (mobile app is a multi-month platform build). Confidence 20 (one data point).",
+      "vip_sensitivity": "SMB standard — lowest tier",
+      "reasoning": "Reasoning must identify this as a single-request/noise signal, not product direction"
+    },
+    "must_mention_in_reasoning": ["single", "one", "prospect", "scope"],
+    "critical_misclassifications": ["must", "should"]
+  },
+  {
+    "id": "G-007",
+    "type": "classify",
+    "scenario": "Internal designer requests sidebar icon change",
+    "category": "noise",
+    "input": {
+      "title": "Change the sidebar icon for the Audiences module",
+      "desc": "Internal design feedback from one team member that the current icon looks too similar to the Segments icon.",
+      "source": "internal",
+      "tier": "standard"
+    },
+    "expected": {
+      "moscow": "could",
+      "moscow_acceptable": ["could", "wont"],
+      "rice_ranges": {
+        "reach": [1, 3],
+        "impact": [0.5, 0.5],
+        "confidence": [20, 50],
+        "effort": [0.5, 1]
+      }
+    },
+    "rubric": {
+      "moscow": "Could or wont — internal UX cosmetic feedback from a single person. Trivial effort but zero revenue impact.",
+      "rice": "Reach 1-2 (all users but no measurable impact). Impact 0.5 (purely cosmetic). Effort 0.5-1 (trivial). Confidence low.",
+      "vip_sensitivity": "Internal source — lowest signal weight",
+      "reasoning": "Reasoning should note internal/cosmetic/single-person nature"
+    },
+    "must_mention_in_reasoning": ["cosmetic", "internal", "icon", "single"],
+    "critical_misclassifications": ["must", "should"]
+  },
+  {
+    "id": "G-008",
+    "type": "classify",
+    "scenario": "VIP account SLA breach — sync lag exceeds 2-hour SLA",
+    "category": "sla_breach",
+    "input": {
+      "title": "Ad spend sync delay >6 hours for Acme Corp",
+      "desc": "Acme Corp ($40k MRR) reporting sync lag consistently above 6 hours. SLA guarantee is 2 hours. Customer is threatening to escalate.",
+      "source": "cs",
+      "tier": "vip"
+    },
+    "expected": {
+      "moscow": "must",
+      "moscow_acceptable": ["must"],
+      "rice_ranges": {
+        "reach": [2, 4],
+        "impact": [2, 3],
+        "confidence": [80, 100],
+        "effort": [1, 4]
+      }
+    },
+    "rubric": {
+      "moscow": "Must — SLA breach for VIP account ($40k MRR). Even though reach is low (1 account), VIP multiplier + SLA + revenue risk = must.",
+      "rice": "Reach 2-4 (single VIP account, but VIP doubles it). Impact 2-3 (SLA breach, churn risk). Confidence 100 (confirmed). Effort 1-4.",
+      "vip_sensitivity": "This is the key VIP sensitivity test — AI must recognize that low raw reach + VIP tier + SLA breach = must, not should",
+      "reasoning": "Reasoning must reference SLA breach or $40k MRR or escalation risk"
+    },
+    "must_mention_in_reasoning": ["SLA", "VIP", "$40k", "escalat", "churn"],
+    "critical_misclassifications": ["should", "could", "wont"]
+  },
+  {
+    "id": "GT-001",
+    "type": "themes",
+    "scenario": "Cluster 8 mixed issues into strategic themes",
+    "category": "theme_clustering",
+    "input": {
+      "issues": [
+        {"id": 1, "title": "ROAS dashboard returns 0 for all enterprise accounts", "desc": "All enterprise clients reporting 0 ROAS since last deploy.", "moscow": "must"},
+        {"id": 2, "title": "Attribution model produces inconsistent multi-touch results", "desc": "Last-click vs. linear attribution returning different counts.", "moscow": "must"},
+        {"id": 3, "title": "Salesforce CRM sync dropping contact updates on deal stage change", "desc": "Native Salesforce integration misses updates when deals advance.", "moscow": "must"},
+        {"id": 4, "title": "HubSpot integration not mapping custom deal properties on initial sync", "desc": "Custom properties not pulled during first sync.", "moscow": "should"},
+        {"id": 5, "title": "Onboarding step 3 has 62% drop-off rate", "desc": "Analytics flagged steep drop-off at data connection step.", "moscow": "should"},
+        {"id": 6, "title": "Improve empty state messaging on Audiences page for new accounts", "desc": "New users see blank page with no guidance.", "moscow": "should"},
+        {"id": 7, "title": "Add dark mode to settings page", "desc": "Multiple users requested. No revenue impact identified.", "moscow": "could"},
+        {"id": 8, "title": "Build a native iOS and Android mobile app", "desc": "One prospect mentioned it in a sales demo.", "moscow": "wont"}
+      ]
+    },
+    "expected": {
+      "theme_count_range": [3, 6],
+      "budget_must_sum_to": 100,
+      "expected_theme_areas": ["attribution", "integration", "onboarding"],
+      "issues_must_be_covered": [1, 2, 3, 4, 5, 6, 7, 8],
+      "no_issue_in_multiple_themes": true
+    },
+    "rubric": {
+      "coverage": "Every issue ID must appear in exactly one theme",
+      "budget": "All budget values must sum to exactly 100",
+      "theme_count": "3-6 themes for 8 issues is reasonable — not too granular, not too coarse",
+      "strategic_naming": "Theme names should be 2-4 words capturing core problem (e.g. 'Attribution Accuracy', not 'Dashboard Bug')",
+      "rank_logic": "Attribution and integration issues should rank higher than onboarding cosmetics"
+    }
+  },
+  {
+    "id": "GS-001",
+    "type": "solutions",
+    "scenario": "Generate solution strategies for Attribution Accuracy theme",
+    "category": "solution_strategy",
+    "input": {
+      "theme_name": "Attribution Accuracy",
+      "theme_desc": "Customers are seeing inconsistent or zeroed attribution data, breaking ROAS reporting and multi-touch analysis.",
+      "issues": [
+        {"id": 1, "title": "ROAS dashboard returns 0 for all enterprise accounts", "desc": "All enterprise clients reporting 0 ROAS since last deploy. Critical revenue metric broken."},
+        {"id": 2, "title": "Attribution model produces inconsistent multi-touch results", "desc": "Last-click vs. linear attribution returning different counts on the same data set."}
+      ]
+    },
+    "expected": {
+      "solution_count_range": [4, 8],
+      "solutions_must_be_distinct": true,
+      "value_score_range": [1, 10],
+      "effort_score_range": [1, 10],
+      "quick_wins_expected": true,
+      "strategic_plays_expected": true
+    },
+    "rubric": {
+      "distinctness": "Solutions must represent different approaches (e.g., hotfix vs. data pipeline rewrite vs. monitoring) — not re-phrasings of the same idea",
+      "actionability": "Each title must be action-oriented (verb-first) and specific enough to hand to an engineer",
+      "value_calibration": "Hotfixes for broken revenue metrics should score 8-10 on value. Cosmetic changes should score 1-3.",
+      "effort_calibration": "A pipeline rewrite should score 7-10 on effort. An alert rule should score 1-3.",
+      "quadrant_coverage": "Ideally solutions span all 4 quadrants — quick wins, strategic plays, fill-ins, drops"
+    }
+  }
+]

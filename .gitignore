@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+reports/
+evals/synthetic_data.json
